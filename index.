@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sử Việt 12 - Học Lịch Sử Thông Minh</title>
+<style>
+:root {
+  --navy:#172c49;
+  --blue:#315c88;
+  --gold:#e7b75c;
+  --paper:#f7f5ef;
+  --white:#fff;
+  --text:#263449;
+  --muted:#718096;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,sans-serif;
+  background:var(--paper);color:var(--text);
+}
+header{
+  background:var(--navy);color:white;
+  padding:18px 7%;display:flex;
+  justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--gold)}
+header small{color:#d6deeb}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+aside{
+  width:245px;background:#203b5b;color:white;
+  padding:22px 14px;flex-shrink:0;
+}
+aside h3{color:var(--gold);padding-left:12px}
+.nav{
+  display:block;width:100%;padding:13px 14px;
+  border:0;background:transparent;color:white;
+  text-align:left;border-radius:8px;margin:4px 0;
+  cursor:pointer;font-size:15px;
+}
+.nav:hover,.nav.active{background:#36577d}
+main{flex:1;padding:28px 4%;min-width:0}
+.hero{
+  background:linear-gradient(120deg,#203b5b,#47749a);
+  color:white;border-radius:18px;padding:32px;
+  margin-bottom:24px;
+}
+.hero h1{font-size:30px;margin:0 0 12px}
+.hero p{line-height:1.7;max-width:700px}
+.tag{
+  display:inline-block;background:#ffffff20;
+  border:1px solid #ffffff50;border-radius:20px;
+  padding:7px 12px;font-size:12px;margin:4px;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin-bottom:24px
+}
+.stat,.card{
+ background:white;border-radius:13px;padding:19px;
+ box-shadow:0 3px 15px #24364b0b;
+}
+.stat strong{font-size:25px;color:var(--blue)}
+.stat p{margin:6px 0;color:var(--muted)}
+.section-title{margin:28px 0 15px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px
+}
+.lesson{
+ border:1px solid #e8e8e8;cursor:pointer;
+ transition:.2s;
+}
+.lesson:hover{transform:translateY(-3px);border-color:var(--gold)}
+.lesson .number{color:#b48632;font-weight:bold}
+.lesson h3{margin:10px 0}
+.lesson p{color:var(--muted);line-height:1.6}
+button{
+ cursor:pointer;border:0;border-radius:8px;
+ padding:11px 17px;background:var(--blue);
+ color:white;font-weight:bold;
+}
+button:hover{opacity:.88}
+button.secondary{background:#e9eef5;color:var(--navy)}
+input,select{
+ padding:12px;border:1px solid #d5dce5;
+ border-radius:8px;font-size:15px;
+ max-width:100%;
+}
+input{width:100%}
+.search{margin:12px 0 18px}
+.content{line-height:1.8}
+.content h2{color:var(--navy)}
+.content h3{color:var(--blue)}
+.highlight{
+ background:#fff8e9;border-left:4px solid var(--gold);
+ padding:14px 18px;margin:16px 0;border-radius:5px;
+}
+.mind{
+ display:flex;flex-direction:column;align-items:center;
+ gap:10px;padding:25px;background:#f4f7fb;
+ border-radius:12px;text-align:center
+}
+.mind-center{
+ background:var(--navy);color:white;padding:17px 30px;
+ border-radius:30px;font-weight:bold
+}
+.mind-branches{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;width:100%
+}
+.branch{
+ background:white;border:2px solid #d7e2ed;
+ border-radius:10px;padding:15px
+}
+.branch strong{color:var(--blue)}
+.option{
+ display:block;width:100%;text-align:left;
+ margin:9px 0;background:#f1f4f8;color:var(--text);
+ border:1px solid #dce3eb;
+}
+.option:hover{background:#e2ebf6}
+.option.correct{background:#d9f4df;border-color:#65a878}
+.option.wrong{background:#ffe0df;border-color:#d77b75}
+.feedback{padding:13px;background:#f6f5f0;border-radius:8px}
+.video{
+ width:100%;aspect-ratio:16/9;border:0;
+ border-radius:12px;background:#111
+}
+.story{border-left:4px solid var(--gold);padding-left:17px}
+footer{text-align:center;padding:25px;color:var(--muted)}
+.hidden{display:none}
+@media(max-width:760px){
+ .layout{display:block}
+ aside{width:100%;display:flex;overflow-x:auto;padding:8px}
+ aside h3{display:none}
+ .nav{white-space:nowrap;width:auto}
+ main{padding:18px 14px}
+ .stats{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr}
+ .mind-branches{grid-template-columns:1fr}
+ .hero h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">🏛️ SỬ VIỆT <span>12</span></div>
+  <small>Học lịch sử bằng tư duy – khám phá – trải nghiệm</small>
+ </div>
+ <small>KHÔNG GIAN HỌC TẬP LỊCH SỬ</small>
+</header>
+
+<div class="layout">
+<aside>
+ <h3>HỌC TẬP</h3>
+ <button class="nav active" onclick="showPage('home',this)">🏠 Trang chủ</button>
+ <button class="nav" onclick="showPage('lessons',this)">📚 Bài học</button>
+ <button class="nav" onclick="showPage('mind',this)">🧠 Sơ đồ tư duy</button>
+ <button class="nav" onclick="showPage('quiz',this)">✍️ Luyện tập</button>
+ <button class="nav" onclick="showPage('stories',this)">📖 Chuyện lịch sử</button>
+ <button class="nav" onclick="showPage('videos',this)">🎬 Video bài giảng</button>
+ <button class="nav" onclick="showPage('timeline',this)">⏳ Dòng thời gian</button>
+</aside>
+
+<main>
+<section id="home">
+ <div class="hero">
+  <span class="tag">CHƯƠNG TRÌNH GDPT 2018</span>
+  <span class="tag">LỊCH SỬ LỚP 12</span>
+  <h1>Khám phá lịch sử – Hiểu quá khứ – Làm chủ tương lai</h1>
+  <p>Mỗi sự kiện là một câu chuyện, mỗi bài học là một hành trình khám phá. Cùng hệ thống hóa kiến thức, rèn luyện tư duy lịch sử và chuẩn bị cho kỳ thi tốt nghiệp THPT.</p>
+  <button onclick="showPage('lessons')">Bắt đầu học ngay →</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><strong id="lessonCount">6</strong><p>Chủ đề học tập mẫu</p></div>
+  <div class="stat"><strong>3</strong><p>Hình thức luyện tập</p></div>
+  <div class="stat"><strong>100%</strong><p>Học tập trực tuyến</p></div>
+ </div>
+ <h2 class="section-title">📚 Khám phá các chủ đề</h2>
+ <div class="grid" id="homeLessons"></div>
+ <div class="highlight">
+  💡 <b>Mẹo học tập:</b> Hãy học theo trình tự: Đọc kiến thức → Xem sơ đồ tư duy → Xem video → Làm câu hỏi → Tự kể lại sự kiện bằng lời của mình.
+ </div>
+</section>
+
+<section id="lessons" class="hidden">
+ <h2>📚 Thư viện bài học Lịch sử 12</h2>
+ <p>Chọn chủ đề để xem nội dung, kiến thức trọng tâm và câu hỏi ôn tập.</p>
+ <input class="search" id="searchLesson" placeholder="Tìm kiếm bài học..." oninput="renderLessons()">
+ <div class="grid" id="lessonList"></div>
+ <div id="lessonDetail" class="card hidden content" style="margin-top:20px"></div>
+</section>
+
+<section id="mind" class="hidden">
+ <h2>🧠 Sơ đồ tư duy lịch sử</h2>
+ <p>Hệ thống kiến thức theo các nhánh lớn để ghi nhớ và ôn tập.</p>
+ <select id="mindSelect" onchange="renderMind()">
+  <option value="0">Thế giới sau Chiến tranh thế giới thứ hai</option>
+  <option value="1">ASEAN</option>
+  <option value="2">Cách mạng tháng Tám năm 1945</option>
+  <option value="3">Kháng chiến chống Pháp</option>
+  <option value="4">Đổi mới ở Việt Nam</option>
+  <option value="5">Hồ Chí Minh</option>
+ </select>
+ <div class="mind" id="mindArea" style="margin-top:20px"></div>
+</section>
+
+<section id="quiz" class="hidden">
+ <h2>✍️ Góc luyện tập</h2>
+ <p>Trả lời câu hỏi trắc nghiệm và xem lời giải ngay sau mỗi câu.</p>
+ <div class="card" id="quizArea"></div>
+</section>
+
+<section id="stories" class="hidden">
+ <h2>📖 Những câu chuyện thú vị của lịch sử</h2>
+ <p>Lịch sử không chỉ là con số và sự kiện. Đó còn là những con người, lựa chọn và câu chuyện đáng nhớ.</p>
+ <div id="storyList" class="grid"></div>
+</section>
+
+<section id="videos" class="hidden">
+ <h2>🎬 Góc video bài giảng</h2>
+ <p>Video YouTube được nhúng từ nguồn công khai. Bạn có thể thay ID video bằng bài giảng phù hợp với bộ sách đang học.</p>
+ <div class="card">
+  <h3 id="videoTitle">Hồ Chí Minh – Anh hùng giải phóng dân tộc</h3>
+  <iframe class="video" id="videoFrame"
+   src="https://www.youtube.com/embed/fPeMJ6G8rpU"
+   title="Bài giảng Lịch sử 12" allowfullscreen
+   loading="lazy"></iframe>
+  <p id="videoDescription">Bài giảng Lịch sử 12 – Chân trời sáng tạo, VietJack THPT Official.</p>
+ </div>
+ <h3 class="section-title">Danh sách bài giảng</h3>
+ <div id="videoList" class="grid"></div>
+ <div class="highlight">
+  Lưu ý: Video có thể thay đổi hoặc bị giới hạn nhúng bởi chủ sở hữu. Có thể mở video trên YouTube nếu không phát được.
+ </div>
+</section>
+
+<section id="timeline" class="hidden">
+ <h2>⏳ Dòng thời gian lịch sử</h2>
+ <p>Một số mốc tiêu biểu cần ghi nhớ trong quá trình học.</p>
+ <div class="card content" id="timelineList"></div>
+</section>
+
+<footer>
+ © 2026 Sử Việt 12 | Website học tập và ôn luyện Lịch sử
+</footer>
+</main>
+</div>
+
+<script>
+const lessons = [
+{
+ title:"Thế giới trong và sau Chiến tranh lạnh",
+ group:"Lịch sử thế giới",
+ period:"1945 đến nay",
+ summary:"Sự hình thành trật tự hai cực, Chiến tranh lạnh và những chuyển biến của thế giới sau khi Chiến tranh lạnh kết thúc.",
+ sections:[
+ ["1. Liên hợp quốc","Liên hợp quốc được thành lập ngày 24/10/1945, với mục tiêu duy trì hòa bình, an ninh quốc tế; phát triển quan hệ hữu nghị giữa các quốc gia; thúc đẩy hợp tác quốc tế và bảo vệ quyền con người."],
+ ["2. Trật tự thế giới trong Chiến tranh lạnh","Sau Chiến tranh thế giới thứ hai, trật tự hai cực I-an-ta hình thành, với hai siêu cường tiêu biểu là Mỹ và Liên Xô. Quan hệ quốc tế chịu ảnh hưởng sâu sắc của sự đối đầu Đông – Tây."],
+ ["3. Trật tự thế giới sau Chiến tranh lạnh","Chiến tranh lạnh kết thúc, tình hình thế giới chuyển biến theo hướng đa cực, đa trung tâm. Xu thế hòa bình, hợp tác và phát triển ngày càng được đề cao, bên cạnh những xung đột và thách thức mới."]
+ ],
+ key:"Cần phân biệt trật tự hai cực I-an-ta với xu thế đa cực sau Chiến tranh lạnh."
+},
+{
+ title:"ASEAN – Những chặng đường lịch sử",
+ group:"Lịch sử khu vực",
+ period:"1967 đến nay",
+ summary:"Quá trình hình thành, phát triển và xây dựng Cộng đồng ASEAN.",
+ sections:[
+ ["1. Sự ra đời của ASEAN","ASEAN được thành lập ngày 8/8/1967 tại Bangkok (Thái Lan), với 5 thành viên sáng lập: Indonesia, Malaysia, Philippines, Singapore và Thái Lan."],
+ ["2. Quá trình phát triển","ASEAN từng bước mở rộng thành viên, tăng cường hợp tác chính trị, kinh tế, văn hóa và xã hội trong khu vực."],
+ ["3. Cộng đồng ASEAN","Cộng đồng ASEAN chính thức hình thành ngày 31/12/2015, dựa trên ba trụ cột: Chính trị – An ninh, Kinh tế, Văn hóa – Xã hội."]
+ ],
+ key:"Ghi nhớ năm thành lập 1967 và ba trụ cột của Cộng đồng ASEAN."
+},
+{
+ title:"Cách mạng tháng Tám năm 1945",
+ group:"Lịch sử Việt Nam",
+ period:"1939–1945",
+ summary:"Bối cảnh, diễn biến chính, nguyên nhân thắng lợi và ý nghĩa lịch sử của Cách mạng tháng Tám.",
+ sections:[
+ ["1. Bối cảnh","Chiến tranh thế giới thứ hai đi đến hồi kết. Nhật Bản đầu hàng Đồng minh vô điều kiện tháng 8/1945, tạo ra thời cơ thuận lợi cho cách mạng Việt Nam."],
+ ["2. Diễn biến","Khởi nghĩa giành chính quyền diễn ra ở nhiều địa phương. Hà Nội giành chính quyền ngày 19/8, Huế ngày 23/8, Sài Gòn ngày 25/8/1945."],
+ ["3. Kết quả và ý nghĩa","Ngày 2/9/1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa."],
+ ["4. Nguyên nhân thắng lợi","Thắng lợi là kết quả của sự lãnh đạo đúng đắn, quá trình chuẩn bị lâu dài, tinh thần đoàn kết và việc chớp đúng thời cơ."]
+ ],
+ key:"Mốc quan trọng: 19/8 – Hà Nội; 23/8 – Huế; 25/8 – Sài Gòn; 2/9 – Tuyên ngôn Độc lập."
+},
+{
+ title:"Kháng chiến chống thực dân Pháp (1945–1954)",
+ group:"Lịch sử Việt Nam",
+ period:"1945–1954",
+ summary:"Cuộc kháng chiến bảo vệ nền độc lập, kết thúc bằng thắng lợi Điện Biên Phủ.",
+ sections:[
+ ["1. Bối cảnh","Sau Cách mạng tháng Tám, nước Việt Nam Dân chủ Cộng hòa đứng trước nhiều khó khăn và thử thách. Ngày 19/12/1946, cuộc kháng chiến toàn quốc chống thực dân Pháp bùng nổ."],
+ ["2. Những chiến dịch tiêu biểu","Chiến dịch Việt Bắc thu – đông 1947, Biên giới thu – đông 1950 và Điện Biên Phủ năm 1954 là những dấu mốc quan trọng."],
+ ["3. Hiệp định Genève","Hiệp định Genève về Đông Dương được ký kết tháng 7/1954, công nhận các quyền dân tộc cơ bản của nhân dân Việt Nam, Lào và Campuchia."],
+ ["4. Ý nghĩa","Thắng lợi chấm dứt cuộc chiến tranh xâm lược của thực dân Pháp ở Đông Dương, mở ra giai đoạn lịch sử mới."]
+ ],
+ key:"Ghi nhớ: 19/12/1946 – Toàn quốc kháng chiến; 7/5/1954 – Chiến thắng Điện Biên Phủ."
+},
+{
+ title:"Công cuộc Đổi mới ở Việt Nam",
+ group:"Lịch sử Việt Nam",
+ period:"1986 đến nay",
+ summary:"Đường lối Đổi mới và những thành tựu nổi bật của Việt Nam trên các lĩnh vực.",
+ sections:[
+ ["1. Bối cảnh","Trước năm 1986, đất nước gặp nhiều khó khăn về kinh tế – xã hội. Yêu cầu đổi mới đặt ra cấp thiết."],
+ ["2. Đường lối Đổi mới","Đại hội VI của Đảng (tháng 12/1986) đề ra đường lối Đổi mới toàn diện, trước hết là đổi mới kinh tế."],
+ ["3. Thành tựu","Việt Nam đạt được nhiều thành tựu về kinh tế, chính trị, văn hóa, xã hội và đối ngoại; vị thế quốc tế ngày càng được nâng cao."],
+ ["4. Bài học","Kiên định mục tiêu, đổi mới sáng tạo, phát huy nội lực, kết hợp sức mạnh dân tộc với sức mạnh thời đại."]
+ ],
+ key:"Đại hội VI năm 1986 là dấu mốc mở đầu công cuộc Đổi mới."
+},
+{
+ title:"Hồ Chí Minh trong lịch sử Việt Nam",
+ group:"Lịch sử Việt Nam",
+ period:"1890–1969",
+ summary:"Cuộc đời, hành trình tìm đường cứu nước và những đóng góp của Chủ tịch Hồ Chí Minh.",
+ sections:[
+ ["1. Hành trình tìm đường cứu nước","Ngày 5/6/1911, Nguyễn Tất Thành rời Bến Nhà Rồng, bắt đầu hành trình tìm con đường giải phóng dân tộc."],
+ ["2. Tìm thấy con đường cứu nước","Năm 1920, Nguyễn Ái Quốc tiếp cận Luận cương của Lênin về vấn đề dân tộc và thuộc địa, xác định con đường cách mạng vô sản."],
+ ["3. Thành lập Đảng","Ngày 3/2/1930, Đảng Cộng sản Việt Nam được thành lập, đánh dấu bước ngoặt quan trọng của cách mạng Việt Nam."],
+ ["4. Di sản lịch sử","Hồ Chí Minh có đóng góp to lớn đối với sự nghiệp giải phóng dân tộc, xây dựng nhà nước và phát triển đất nước."]
+ ],
+ key:"Ghi nhớ ba mốc: 1911 – ra đi tìm đường cứu nước; 1930 – thành lập Đảng; 1945 – đọc Tuyên ngôn Độc lập."
+}
+];
+
+const minds = [
+ {name:"Thế giới sau Chiến tranh thế giới thứ hai",items:[
+  ["Liên hợp quốc","Thành lập 1945","Mục tiêu hòa bình","Hợp tác quốc tế"],
+  ["Trật tự hai cực","Hội nghị I-an-ta","Mỹ và Liên Xô","Đối đầu Đông – Tây"],
+  ["Chiến tranh lạnh","Đối đầu nhiều mặt","Chạy đua vũ trang","Xung đột khu vực"],
+  ["Sau Chiến tranh lạnh","Đa cực, đa trung tâm","Hợp tác và phát triển","Thách thức toàn cầu"]
+ ]},
+ {name:"ASEAN",items:[
+  ["Thành lập","8/8/1967","Bangkok","5 thành viên sáng lập"],
+  ["Mở rộng","Mở rộng thành viên","Tăng cường hợp tác","Vai trò khu vực"],
+  ["Cộng đồng ASEAN","31/12/2015","Chính trị – An ninh","Kinh tế và Văn hóa – Xã hội"],
+  ["Thách thức","Khác biệt phát triển","An ninh khu vực","Biến đổi khí hậu"]
+ ]},
+ {name:"Cách mạng tháng Tám",items:[
+  ["Bối cảnh","Nhật đầu hàng","Thời cơ xuất hiện","Tổng khởi nghĩa"],
+  ["Diễn biến","19/8 Hà Nội","23/8 Huế","25/8 Sài Gòn"],
+  ["Kết quả","Chính quyền về tay nhân dân","2/9/1945","Nước Việt Nam mới"],
+  ["Ý nghĩa","Độc lập dân tộc","Nhà nước mới","Cổ vũ phong trào thế giới"]
+ ]},
+ {name:"Kháng chiến chống Pháp",items:[
+  ["Bối cảnh","1945–1946","Khó khăn nhiều mặt","Toàn quốc kháng chiến"],
+  ["Diễn biến","Việt Bắc 1947","Biên giới 1950","Điện Biên Phủ 1954"],
+  ["Kết quả","Hiệp định Genève","Tháng 7/1954","Chấm dứt chiến tranh"],
+  ["Ý nghĩa","Bảo vệ độc lập","Cổ vũ giải phóng dân tộc","Bài học đoàn kết"]
+ ]},
+ {name:"Đổi mới",items:[
+  ["Bối cảnh","Khó khăn kinh tế","Yêu cầu đổi mới","Đại hội VI"],
+  ["Đường lối","1986","Đổi mới toàn diện","Trọng tâm kinh tế"],
+  ["Thành tựu","Kinh tế","Văn hóa – xã hội","Đối ngoại"],
+  ["Bài học","Độc lập tự chủ","Sáng tạo","Hội nhập"]
+ ]},
+ {name:"Hồ Chí Minh",items:[
+  ["Tìm đường cứu nước","1911","Ra đi từ Bến Nhà Rồng","Hành trình quốc tế"],
+  ["Lý luận","1920","Luận cương Lênin","Con đường cách mạng"],
+  ["Lãnh đạo cách mạng","1930","Thành lập Đảng","Cách mạng tháng Tám"],
+  ["Di sản","Độc lập dân tộc","Tư tưởng và đạo đức","Giá trị quốc tế"]
+ ]}
+];
+
+const questions = [
+ {q:"Liên hợp quốc chính thức thành lập vào năm nào?",a:["1919","1945","1954","1967"],correct:1,why:"Liên hợp quốc chính thức thành lập ngày 24/10/1945."},
+ {q:"ASEAN được thành lập vào ngày nào?",a:["8/8/1967","1/1/1975","2/9/1945","31/12/2015"],correct:0,why:"ASEAN thành lập ngày 8/8/1967 tại Bangkok, Thái Lan."},
+ {q:"Hà Nội giành chính quyền trong Cách mạng tháng Tám vào ngày nào?",a:["19/8/1945","23/8/1945","25/8/1945","2/9/1945"],correct:0,why:"Hà Nội giành chính quyền ngày 19/8/1945."},
+ {q:"Đại hội nào đề ra đường lối Đổi mới?",a:["Đại hội IV","Đại hội V","Đại hội VI","Đại hội VII"],correct:2,why:"Đại hội VI diễn ra tháng 12/1986, đề ra đường lối Đổi mới."},
+ {q:"Nguyễn Tất Thành ra đi tìm đường cứu nước vào năm nào?",a:["1905","1911","1920","1930"],correct:1,why:"Ngày 5/6/1911, Nguyễn Tất Thành rời Bến Nhà Rồng."},
+ {q:"Chiến thắng Điện Biên Phủ diễn ra năm nào?",a:["1945","1947","1950","1954"],correct:3,why:"Chiến thắng Điện Biên Phủ diễn ra ngày 7/5/1954."},
+ {q:"Cộng đồng ASEAN chính thức hình thành vào năm nào?",a:["1967","1995","2000","2015"],correct:3,why:"Cộng đồng ASEAN chính thức hình thành ngày 31/12/2015."}
+];
+
+const stories=[
+ {title:"Bến Nhà Rồng và hành trình năm 1911",text:"Ngày 5/6/1911, người thanh niên Nguyễn Tất Thành rời Bến Nhà Rồng trên con tàu Amiral Latouche-Tréville. Hành trình ấy mở đầu cho quá trình tìm con đường giải phóng dân tộc. Đây là một dấu mốc quan trọng để tìm hiểu tư duy và lựa chọn lịch sử của Người."},
+ {title:"Bản Tuyên ngôn Độc lập",text:"Ngày 2/9/1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, tuyên bố trước quốc dân và thế giới sự ra đời của nước Việt Nam Dân chủ Cộng hòa. Sự kiện đánh dấu thắng lợi của Cách mạng tháng Tám."},
+ {title:"Điện Biên Phủ – dấu mốc lịch sử",text:"Chiến thắng Điện Biên Phủ ngày 7/5/1954 trở thành một dấu mốc quan trọng của lịch sử Việt Nam và phong trào giải phóng dân tộc trên thế giới. Chiến thắng gắn với sức mạnh đoàn kết và ý chí độc lập."},
+ {title:"ASEAN – từ ý tưởng đến cộng đồng",text:"Từ năm thành viên sáng lập năm 1967, ASEAN đã mở rộng thành một tổ chức khu vực gồm mười quốc gia Đông Nam Á. Cộng đồng ASEAN hình thành năm 2015, đánh dấu bước phát triển mới trong hợp tác khu vực."}
+];
+
+const videos=[
+ {title:"Hồ Chí Minh – Anh hùng giải phóng dân tộc",id:"fPeMJ6G8rpU",desc:"VietJack THPT Official – Chân trời sáng tạo"},
+ {title:"Dấu ấn Hồ Chí Minh trong lòng nhân dân",id:"vifyFCt52jk",desc:"VietJack THPT Official – Chân trời sáng tạo"}
+];
+
+const timeline=[
+ ["1911","Nguyễn Tất Thành ra đi tìm đường cứu nước"],
+ ["1920","Nguyễn Ái Quốc tiếp cận Luận cương của Lênin"],
+ ["1930","Thành lập Đảng Cộng sản Việt Nam"],
+ ["1945","Cách mạng tháng Tám thắng lợi; Tuyên ngôn Độc lập"],
+ ["1946","Toàn quốc kháng chiến chống thực dân Pháp"],
+ ["1954","Chiến thắng Điện Biên Phủ; Hiệp định Genève"],
+ ["1967","ASEAN thành lập"],
+ ["1986","Đại hội VI, khởi xướng công cuộc Đổi mới"],
+ ["2015","Cộng đồng ASEAN chính thức hình thành"]
+];
+
+function showPage(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="quiz" && !quizStarted)startQuiz();
+}
+function lessonCard(l,i){
+ return `<div class="card lesson" onclick="openLesson(${i})">
+ <span class="number">CHỦ ĐỀ ${i+1} · ${l.group}</span>
+ <h3>${l.title}</h3><p>${l.summary}</p>
+ <button>Xem bài học →</button></div>`;
+}
+function renderLessons(){
+ const q=(document.getElementById("searchLesson").value||"").toLowerCase();
+ document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>({l,i}))
+ .filter(x=>(x.l.title+x.l.summary+x.l.group).toLowerCase().includes(q))
+ .map(x=>lessonCard(x.l,x.i)).join("");
+}
+function openLesson(i){
+ const l=lessons[i],d=document.getElementById("lessonDetail");
+ d.classList.remove("hidden");
+ d.innerHTML=`<button class="secondary" onclick="document.getElementById('lessonDetail').classList.add('hidden')">← Đóng bài</button>
+ <h2>${l.title}</h2><p><b>${l.group} · ${l.period}</b></p>
+ <p>${l.summary}</p>
+ ${l.sections.map(s=>`<h3>${s[0]}</h3><p>${s[1]}</p>`).join("")}
+ <div class="highlight"><b>🎯 Kiến thức cần nhớ:</b><br>${l.key}</div>
+ <button onclick="document.getElementById('mindSelect').value=${i};showPage('mind');renderMind()">Xem sơ đồ tư duy</button>
+ <button onclick="showPage('quiz')">Luyện tập</button>`;
+ d.scrollIntoView({behavior:"smooth"});
+}
+function renderMind(){
+ const m=minds[Number(document.getElementById("mindSelect").value)];
+ document.getElementById("mindArea").innerHTML=
+ `<div class="mind-center">${m.name}</div>
+ <div class="mind-branches">${m.items.map((b,i)=>
+ `<div class="branch"><strong>NHÁNH ${i+1}: ${b[0]}</strong>
+ ${b.slice(1).map(t=>`<p>↳ ${t}</p>`).join("")}</div>`).join("")}</div>`;
+}
+let quizIndex=0,score=0,quizStarted=false,answered=false;
+function startQuiz(){
+ quizIndex=0;score=0;quizStarted=true;answered=false;renderQuestion();
+}
+function renderQuestion(){
+ if(quizIndex>=questions.length){
+ document.getElementById("quizArea").innerHTML=
+ `<h2>🎉 Hoàn thành bài luyện tập!</h2>
+ <p>Bạn trả lời đúng <b>${score}/${questions.length}</b> câu.</p>
+ <button onclick="startQuiz()">Làm lại</button>`;
+ return;
+ }
+ answered=false;
+ const q=questions[quizIndex];
+ document.getElementById("quizArea").innerHTML=
+ `<p>Câu ${quizIndex+1}/${questions.length}</p>
+ <h3>${q.q}</h3>
+ ${q.a.map((a,i)=>`<button class="option" id="opt${i}" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}
+ <div id="feedback"></div>`;
+}
+function answer(i){
+ if(answered)return;
+ answered=true;
+ const q=questions[quizIndex];
+ document.getElementById("opt"+q.correct).classList.add("correct");
+ if(i===q.correct)score++;
+ else document.getElementById("opt"+i).classList.add("wrong");
+ document.getElementById("feedback").innerHTML=
+ `<div class="feedback"><b>${i===q.correct?"Chính xác!":"Chưa chính xác."}</b><p>${q.why}</p>
+ <button onclick="quizIndex++;renderQuestion()">Câu tiếp theo →</button></div>`;
+}
+function renderStories(){
+ document.getElementById("storyList").innerHTML=stories.map(s=>
+ `<div class="card story"><h3>${s.title}</h3><p>${s.text}</p></div>`).join("");
+}
+function renderVideos(){
+ document.getElementById("videoList").innerHTML=videos.map((v,i)=>
+ `<div class="card"><h3>${v.title}</h3><p>${v.desc}</p>
+ <button onclick="playVideo(${i})">▶ Xem bài giảng</button>
+ <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">Mở YouTube ↗</a></div>`).join("");
+}
+function playVideo(i){
+ const v=videos[i];
+ document.getElementById("videoTitle").textContent=v.title;
+ document.getElementById("videoDescription").textContent=v.desc;
+ document.getElementById("videoFrame").src="https://www.youtube.com/embed/"+v.id;
+}
+function renderTimeline(){
+ document.getElementById("timelineList").innerHTML=timeline.map(t=>
+ `<p><b style="color:#b48632">${t[0]}</b>　→　${t[1]}</p><hr>`).join("");
+}
+document.getElementById("homeLessons").innerHTML=lessons.slice(0,4).map((l,i)=>lessonCard(l,i)).join("");
+document.getElementById("lessonCount").textContent=lessons.length;
+renderLessons();renderMind();renderStories();renderVideos();renderTimeline();
+</script>
+</body>
+</html>
